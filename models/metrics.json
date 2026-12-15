@@ -1,0 +1,144 @@
+{
+  "trained_at": "2026-12-14T14:19:27+00:00",
+  "dataset": {
+    "rows": 40000,
+    "train": 32000,
+    "test": 8000,
+    "features": [
+      "target_mass_me",
+      "mass_ratio",
+      "target_density",
+      "projectile_density",
+      "impact_velocity_kms",
+      "impact_angle_deg",
+      "escape_velocity_kms",
+      "velocity_over_escape",
+      "impact_parameter",
+      "b_over_bcrit",
+      "interacting_fraction",
+      "log10_energy_ratio",
+      "log10_total_mass_me",
+      "target_mass_fraction"
+    ],
+    "class_balance": {
+      "Perfect Merger": 0.152575,
+      "Partial Erosion": 0.3276,
+      "Catastrophic Disruption": 0.23765,
+      "Hit-and-Run": 0.282175
+    }
+  },
+  "model_selection": {
+    "Logistic Regression": {
+      "mean": 0.8601053657873899,
+      "std": 0.0034209444759596263
+    },
+    "Random Forest": {
+      "mean": 0.9125206055679481,
+      "std": 0.0021438567520463384
+    },
+    "Gradient Boosting (tuned)": {
+      "mean": 0.9126334523170965,
+      "std": 0.002964390621026572
+    }
+  },
+  "selected_model": "Gradient Boosting (tuned)",
+  "best_hyperparameters": {
+    "min_samples_leaf": 20,
+    "max_leaf_nodes": 15,
+    "max_iter": 300,
+    "learning_rate": 0.03,
+    "l2_regularization": 0.0
+  },
+  "classification": {
+    "accuracy": 0.92275,
+    "macro_f1": 0.9137681372864522,
+    "log_loss": 0.17778803663523504,
+    "per_class": {
+      "Perfect Merger": {
+        "precision": 0.7979876160990712,
+        "recall": 0.8443898443898444,
+        "f1-score": 0.820533227218464,
+        "support": 1221.0
+      },
+      "Partial Erosion": {
+        "precision": 0.9082782743878741,
+        "recall": 0.8916444105303319,
+        "f1-score": 0.8998844820947247,
+        "support": 2621.0
+      },
+      "Catastrophic Disruption": {
+        "precision": 0.9609086106708927,
+        "recall": 0.9568648079957917,
+        "f1-score": 0.9588824459673169,
+        "support": 1901.0
+      },
+      "Hit-and-Run": {
+        "precision": 0.9790365744870652,
+        "recall": 0.9725299069561365,
+        "f1-score": 0.9757723938653035,
+        "support": 2257.0
+      }
+    }
+  },
+  "confusion_matrix": [
+    [
+      1031,
+      152,
+      0,
+      38
+    ],
+    [
+      203,
+      2337,
+      73,
+      8
+    ],
+    [
+      0,
+      81,
+      1819,
+      1
+    ],
+    [
+      58,
+      3,
+      1,
+      2195
+    ]
+  ],
+  "regression": {
+    "r2": 0.982287479076334,
+    "mae": 0.027402395655170334,
+    "rmse": 0.044605451803912274
+  },
+  "ablation": {
+    "raw_only_accuracy": 0.903375,
+    "raw_only_macro_f1": 0.8925439124024295
+  },
+  "top_features": [
+    {
+      "feature": "log10_energy_ratio",
+      "importance": 0.42693513765010094
+    },
+    {
+      "feature": "interacting_fraction",
+      "importance": 0.24443207027129593
+    },
+    {
+      "feature": "b_over_bcrit",
+      "importance": 0.10485008809969003
+    },
+    {
+      "feature": "velocity_over_escape",
+      "importance": 0.09254233729867216
+    },
+    {
+      "feature": "impact_angle_deg",
+      "importance": 0.004864884571715122
+    },
+    {
+      "feature": "impact_velocity_kms",
+      "importance": 0.0013414289603700391
+    }
+  ]
+}

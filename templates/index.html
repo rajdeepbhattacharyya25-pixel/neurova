@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planetary Collision Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-num">02</div>
+    <div>
+      <h1>Prediction of Planetary Collisions</h1>
+      <p>Understanding the outcomes of collisions between planetary bodies is a complex scientific
+        challenge. Factors such as mass, velocity, distance, and physical properties influence
+        collision outcomes. This machine-learning model predicts the result of an impact from those
+        properties.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="sim-title">
+      <h2 id="sim-title">Collision simulator</h2>
+
+      <div class="presets" id="presets" aria-label="Example collisions"></div>
+
+      <div class="grid">
+        <form id="form" autocomplete="off">
+          <div class="field">
+            <label for="target_mass_me">Target mass <span class="unit">Earth masses</span></label>
+            <div class="row"><input type="range" id="target_mass_me_r" min="-3.3" max="1" step="0.01">
+            <input type="number" id="target_mass_me" step="any"></div>
+          </div>
+          <div class="field">
+            <label for="mass_ratio">Projectile / target mass <span class="unit">ratio</span></label>
+            <div class="row"><input type="range" id="mass_ratio_r" min="-2" max="0" step="0.01">
+            <input type="number" id="mass_ratio" step="any"></div>
+          </div>
+          <div class="field">
+            <label for="target_density">Target density <span class="unit">kg/m³</span></label>
+            <div class="row"><input type="range" id="target_density_r" min="500" max="9000" step="50">
+            <input type="number" id="target_density" step="50"></div>
+          </div>
+          <div class="field">
+            <label for="projectile_density">Projectile density <span class="unit">kg/m³</span></label>
+            <div class="row"><input type="range" id="projectile_density_r" min="500" max="9000" step="50">
+            <input type="number" id="projectile_density" step="50"></div>
+          </div>
+          <div class="field">
+            <label for="impact_velocity_kms">Impact velocity <span class="unit">km/s</span></label>
+            <div class="row"><input type="range" id="impact_velocity_kms_r" min="-1.3" max="2.18" step="0.01">
+            <input type="number" id="impact_velocity_kms" step="any"></div>
+          </div>
+          <div class="field">
+            <label for="impact_angle_deg">Impact angle <span class="unit">° (0 = head-on)</span></label>
+            <div class="row"><input type="range" id="impact_angle_deg_r" min="0" max="90" step="1">
+            <input type="number" id="impact_angle_deg" step="1"></div>
+          </div>
+          <p class="hint">Density guide: icy 800–2000 · rocky 2500–4500 · iron-rich 5000–7800</p>
+          <button type="submit" id="go">Predict outcome</button>
+        </form>
+
+        <div class="results" aria-live="polite">
+          <canvas id="viz" width="520" height="260" role="img"
+                  aria-label="Diagram of the projectile approaching the target at the chosen angle"></canvas>
+          <div id="error" class="error" hidden></div>
+          <div id="warn" class="warn" hidden></div>
+          <div id="out" hidden>
+            <div class="verdict">
+              <span class="chip" id="chip"></span>
+              <span class="conf" id="conf"></span>
+            </div>
+            <p id="desc" class="desc"></p>
+
+            <h3>Class probabilities</h3>
+            <div id="bars"></div>
+
+            <div class="stats">
+              <div><span>Largest remnant</span><b id="remnant"></b></div>
+              <div><span>Escape velocity</span><b id="vesc"></b></div>
+              <div><span>v / v<sub>esc</sub></span><b id="vratio"></b></div>
+              <div><span>Energy ratio Q/Q*</span><b id="qratio"></b></div>
+              <div><span>Interacting mass</span><b id="alpha"></b></div>
+              <div><span>Physics reference</span><b id="ref"></b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="model-title">
+      <h2 id="model-title">Model performance</h2>
+      <div id="metrics" class="metric-row"></div>
+      <div class="plots">
+        <figure><img src="{{ url_for('static', filename='plots/confusion_matrix.png') }}" alt="Normalised confusion matrix on the test set"></figure>
+        <figure><img src="{{ url_for('static', filename='plots/feature_importance.png') }}" alt="Permutation feature importance"></figure>
+        <figure><img src="{{ url_for('static', filename='plots/remnant_regression.png') }}" alt="Predicted versus actual largest remnant fraction"></figure>
+        <figure><img src="{{ url_for('static', filename='plots/class_distribution.png') }}" alt="Class distribution in the training set"></figure>
+      </div>
+      <p class="note" id="model-note"></p>
+    </section>
+
+    <section class="card note-card">
+      <h2>About the data</h2>
+      <p>No public labelled catalogue of planetary collisions exists, so the training set is generated
+        from simplified scaling laws (catastrophic-disruption threshold, oblique-impact interacting
+        mass, largest-remnant law) in the spirit of Leinhardt &amp; Stewart (2012), with random
+        uncertainty added to the material strength and regime boundaries. The model learns these
+        relationships from examples and generalises to unseen collisions. It is an educational
+        model, not a replacement for SPH simulation.</p>
+    </section>
+  </main>
+
+  <footer>Planetary Collision Predictor · scikit-learn + Flask</footer>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
