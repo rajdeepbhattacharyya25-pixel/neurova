@@ -116,6 +116,9 @@ def test_static_and_meta_endpoints(client):
     assert b'href="#physics-section"' in home.data
     assert b'href="#site-footer"' in home.data
     assert web_app.PROJECT_META["team_name"].encode("utf-8") in home.data
+    assert web_app.PROJECT_META["team_members"]
+    for member in web_app.PROJECT_META["team_members"]:
+        assert member.encode("utf-8") in home.data
     assert web_app.PROJECT_META["license_name"].encode("utf-8") in home.data
     assert web_app.PROJECT_META["repo_url"].encode("utf-8") in home.data
     assert b"Leinhardt" in home.data
