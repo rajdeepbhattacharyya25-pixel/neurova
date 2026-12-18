@@ -83,8 +83,7 @@ Open **`http://127.0.0.1:5000`** in your browser.
 This repository is pre-configured for zero-config Python/Flask deployment on **Vercel**:
 
 - [`.python-version`](.python-version) pins Python `3.13` to match the serialized `scikit-learn==1.9.1` model bundle.
-- [`app.py`](app.py) exposes the WSGI `app` instance at the repository root and configures `static_folder` to `public/static` (`static_url_path="/static"`).
-- [`public/static/`](public/static) lets Vercel's CDN serve CSS and JS directly at `/static/*` without cold-starting the Python function.
+- [`app.py`](app.py) exposes the WSGI `app` instance at the repository root and serves static assets cleanly both locally and on Vercel serverless deployments.
 - [`vercel.json`](vercel.json) sets `maxDuration: 30` and excludes offline training/test assets (`data/`, `tests/`, `docs/`, `static/plots/`, training scripts) from the serverless function bundle, while [`requirements.txt`](requirements.txt) keeps runtime dependencies lean.
 
 ### Option A — Deploy via Vercel Dashboard (GitHub)
@@ -127,10 +126,10 @@ neurova/
 ├── requirements-dev.txt       # Optional dev/test/retraining dependencies (pytest, matplotlib)
 ├── templates/
 │   └── index.html             # Single-page simulator UI & attribution footer
-├── public/
-│   └── static/
-│       ├── style.css          # Stylesheet (served via CDN on Vercel / Flask locally)
-│       └── app.js             # Simulator canvas, phase-space plot, evaluation charts & tabs
+├── static/
+│   ├── style.css              # Observatory dark-editorial stylesheet
+│   ├── app.js                 # Simulator canvas, phase-space plot, evaluation charts & tabs
+│   └── plots/                 # Offline evaluation PNG figures
 ├── models/
 │   ├── collision_model.joblib # Pre-trained hierarchical classifier & conformal regressors
 │   └── metrics.json           # Held-out test metrics & diagnostic vectors
@@ -143,7 +142,6 @@ neurova/
 │   ├── train.py               # Model comparison, calibration, evaluation & plot training script
 │   ├── retheme_plots.py       # Offline plot regeneration script
 │   └── audit_compare.py       # Before/after physics & ML audit harness
-├── static/plots/              # Offline evaluation PNG figures
 ├── tests/                     # Automated pytest suite
 ├── docs/                      # ML & physics audit report
 ├── api_tests.http             # REST Client sample requests
@@ -159,7 +157,7 @@ If you are opening a pull request that modifies model code, physics, or the web 
 ```bash
 pip install -r requirements-dev.txt
 pytest -v
-node --check public/static/app.js
+node --check static/app.js
 ```
 
 To regenerate the dataset or retrain the models from scratch:

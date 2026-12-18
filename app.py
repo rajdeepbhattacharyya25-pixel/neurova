@@ -65,7 +65,7 @@ DESCRIPTIONS = {
 
 app = Flask(
     __name__,
-    static_folder=str(ROOT / "public" / "static"),
+    static_folder=str(ROOT / "static"),
     static_url_path="/static",
     template_folder=str(ROOT / "templates"),
 )
