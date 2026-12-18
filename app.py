@@ -34,7 +34,7 @@ PROJECT_META = {
     "team_name": "NEUROVA",
     "team_members": [
         "Subhodip Khan",
-        "Rajdeep Bhattacharya",
+        "Rajdeep Bhattacharyya",
         "Ankita Paul",
         "Rabin Bhunia",
     ],
